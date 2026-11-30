@@ -1,6 +1,6 @@
 const { getPrisma } = require('../../../../shared/infrastructure/database/prisma');
 
-const personSelect = { select: { id: true, displayName: true, profile: { select: { alias: true } } } };
+const personSelect = { select: { id: true, displayName: true, profile: { select: { alias: true, species: true, mascotColor: true } } } };
 const stickerInclude = {
   sender: personSelect,
   recipient: personSelect,

@@ -4,6 +4,8 @@ const toPersonView = (user) => ({
   id: user.id,
   displayName: user.displayName,
   alias: user.profile?.alias ?? null,
+  species: user.profile?.species ?? null, // la PWA dibuja la mascota elegida
+  mascotColor: user.profile?.mascotColor ?? null,
 });
 
 function toStickerView(row, viewerId) {
