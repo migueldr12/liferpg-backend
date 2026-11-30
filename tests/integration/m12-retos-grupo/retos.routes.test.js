@@ -68,7 +68,7 @@ test('RDF117 · POST /retos crea el reto (201); el creador participa y los invit
     [reto.title, reto.type, reto.metric, reto.unit, reto.goal, reto.deadline, reto.status, reto.reward, reto.invitedCount],
     ['Club de lectura', 'cultura', 'habitos', 'hábitos cumplidos', 4, '2026-11-25', 'activo', 'Cofre raro', 2],
   );
-  assert.deepEqual(reto.participants, [{ id: YO, name: 'Vale', avatar: 'V', color: '#9c27b0', amount: 0 }]);
+  assert.deepEqual(reto.participants, [{ id: YO, name: 'Vale', avatar: 'V', color: '#9c27b0', species: null, amount: 0 }]);
 
   assert.equal((await call('POST', '/retos', { ...base, invited: [EXTRAÑO] })).body.error, 'Solo puedes invitar a tus amigos.');
   assert.equal((await call('POST', '/retos', { ...base, deadline: '2026-11-18' })).status, 400);
