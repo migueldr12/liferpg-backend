@@ -27,7 +27,7 @@ renombrar la colección.
 | M04 | `InventoryEntry` → `inventory_entries`, `InventoryMovement` → `inventory_movements` | Existencias, equipamiento y movimientos de compra, regalo o canje. |
 | M05 | `Achievement` → `achievements`, `UserAchievement` → `user_achievements` | Definición de logros, progreso y reclamación única. |
 | M06 | `MoodLog` → `mood_logs`, `JournalEntry` → `journal_entries` | Ánimo, energía, factores y diario privado o compartido. |
-| M07 | `Friendship` → `friendships`, `FriendCode` → `friend_codes` | Amistad única por pareja y códigos con usos y vencimiento. |
+| M07 | `Friendship` → `friendships`; `User.friendCode` | Amistad única por pareja; cada usuario tiene un código personal fijo (XXXX-XXXX) con el que otros lo agregan. |
 | M08 | `GiftRequest` → `gift_requests`, `GiftTransfer` → `gift_transfers` | Solicitudes y entregas de botín. |
 | M09 | `ActivityNote` → `activity_notes` | Notas de seguimiento ligadas a una actividad de M02 o M03. |
 | M10 | `InactivityAlert` → `inactivity_alerts`, `StickerMessage` → `sticker_messages` | Avisos de inactividad y stickers enviados o vistos. |
@@ -54,7 +54,6 @@ están indexadas:
 | `mood_logs` | Un registro por `userId` y `dayStart`. |
 | `daily_closures` | Un cierre por `userId` y `dayStart`. |
 | `friendships` | `pairKey` único para impedir parejas duplicadas. |
-| `friend_codes` | `code` único. |
 | `inventory_entries` | Un registro por `userId` y `catalogItemId`; la cantidad vive en `quantity`. |
 | `user_achievements` | Un registro por `userId` y `achievementId`. |
 | `challenge_participants` | Un registro por `challengeId` y `userId`. |

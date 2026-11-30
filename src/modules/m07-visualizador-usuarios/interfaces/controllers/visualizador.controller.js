@@ -1,21 +1,19 @@
 const { asyncHandler } = require('../../../../shared/utils/asyncHandler');
-const { badRequest } = require('../../../../shared/errors/AppError');
+const { userIdFromRequest } = require('../../../../shared/middlewares/currentUser');
+const { env } = require('../../../../config/env');
 const { PrismaVisualizadorRepository } = require('../../infrastructure/repositories/PrismaVisualizadorRepository');
 const { GetListaPartyService } = require('../../application/services/GetListaParty.service');
 const { GetPerfilEspejoService } = require('../../application/services/GetPerfilEspejo.service');
-const { GestionarCodigosService } = require('../../application/services/GestionarCodigos.service');
+const { AmistadPorCodigoService } = require('../../application/services/AmistadPorCodigo.service');
 
 const repository = new PrismaVisualizadorRepository();
 const getListaPartyService = new GetListaPartyService(repository);
 const getPerfilEspejoService = new GetPerfilEspejoService(repository);
-const gestionarCodigosService = new GestionarCodigosService(repository);
+const amistadService = new AmistadPorCodigoService(repository);
 
+// Mismo criterio que los demás módulos: sesión de Firebase, o encabezado de pruebas fuera de producción.
 function resolveUserId(req) {
-  const userId = req.user?.id || req.headers['x-user-id'] || req.query.userId;
-  if (!userId) {
-    throw badRequest('Falta el identificador del usuario (token JWT o header x-user-id).');
-  }
-  return userId;
+  return userIdFromRequest(req, { allowDevHeader: env.allowDevAuth, devUserId: env.devUserId });
 }
 
 const getParty = asyncHandler(async (req, res) => {
@@ -39,36 +37,18 @@ const getPerfilEspejo = asyncHandler(async (req, res) => {
   res.json(result);
 });
 
-const listCodigos = asyncHandler(async (req, res) => {
-  const userId = resolveUserId(req);
-  const result = await gestionarCodigosService.listMyCodes(userId);
-  res.json(result);
+const getMiCodigo = asyncHandler(async (req, res) => {
+  res.json(await amistadService.getOrCreateMyCode(resolveUserId(req)));
 });
 
-const createCodigo = asyncHandler(async (req, res) => {
-  const userId = resolveUserId(req);
-  const created = await gestionarCodigosService.generate(userId, req.body);
-  res.status(201).json(created);
-});
-
-const revokeCodigo = asyncHandler(async (req, res) => {
-  const userId = resolveUserId(req);
-  const revoked = await gestionarCodigosService.revoke(userId, req.params.codeId);
-  res.json(revoked);
-});
-
-const redeemCodigo = asyncHandler(async (req, res) => {
-  const userId = resolveUserId(req);
-  const result = await gestionarCodigosService.redeem(userId, req.body);
-  res.status(201).json(result);
+const addAmigo = asyncHandler(async (req, res) => {
+  res.status(201).json(await amistadService.addFriendByCode(resolveUserId(req), req.body));
 });
 
 module.exports = {
   getParty,
   removeFriend,
   getPerfilEspejo,
-  listCodigos,
-  createCodigo,
-  revokeCodigo,
-  redeemCodigo,
+  getMiCodigo,
+  addAmigo,
 };

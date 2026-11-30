@@ -67,70 +67,33 @@ class PrismaVisualizadorRepository extends VisualizadorRepository {
     });
   }
 
-  async listCodesByUser(userId) {
+  async getFriendCode(userId) {
     const prisma = getPrisma();
-    const docs = await prisma.friendCode.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'desc' },
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { friendCode: true } });
+    return user?.friendCode ?? null;
+  }
+
+  async setFriendCode(userId, code) {
+    const prisma = getPrisma();
+    await prisma.user.update({ where: { id: userId }, data: { friendCode: code } });
+  }
+
+  async findUserByFriendCode(code) {
+    const prisma = getPrisma();
+    const user = await prisma.user.findFirst({
+      where: { friendCode: code, deletedAt: null },
+      select: { id: true, displayName: true },
     });
-    return docs.map(VisualizadorMapper.codeToDomain);
+    return user ?? null;
   }
 
-  async createFriendCode(data) {
+  async createFriendship({ requesterId, addresseeId, pairKey }) {
     const prisma = getPrisma();
-    const created = await prisma.friendCode.create({ data });
-    return VisualizadorMapper.codeToDomain(created);
-  }
-
-  async findCodeById(codeId) {
-    const prisma = getPrisma();
-    const doc = await prisma.friendCode.findUnique({ where: { id: codeId } });
-    return doc ? VisualizadorMapper.codeToDomain(doc) : null;
-  }
-
-  async revokeCode(codeId) {
-    const prisma = getPrisma();
-    const updated = await prisma.friendCode.update({
-      where: { id: codeId },
-      data: { revokedAt: new Date() },
+    return prisma.friendship.upsert({
+      where: { pairKey },
+      update: { status: 'ACCEPTED', acceptedAt: new Date(), endedAt: null },
+      create: { requesterId, addresseeId, pairKey, status: 'ACCEPTED', acceptedAt: new Date() },
     });
-    return VisualizadorMapper.codeToDomain(updated);
-  }
-
-  async findCodeByString(code) {
-    const prisma = getPrisma();
-    const doc = await prisma.friendCode.findUnique({ where: { code } });
-    return doc ? VisualizadorMapper.codeToDomain(doc) : null;
-  }
-
-  async redeemCodeAndCreateFriendship({ codeRecord, redeemerId, pairKey }) {
-    const prisma = getPrisma();
-    const [updatedCode, friendship] = await prisma.$transaction([
-      prisma.friendCode.update({
-        where: { id: codeRecord.id },
-        data: { uses: { increment: 1 } },
-      }),
-      prisma.friendship.upsert({
-        where: { pairKey },
-        update: {
-          status: 'ACCEPTED',
-          acceptedAt: new Date(),
-          endedAt: null,
-        },
-        create: {
-          requesterId: codeRecord.userId,
-          addresseeId: redeemerId,
-          pairKey,
-          status: 'ACCEPTED',
-          acceptedAt: new Date(),
-        },
-      }),
-    ]);
-
-    return {
-      code: VisualizadorMapper.codeToDomain(updatedCode),
-      friendship,
-    };
   }
 }
 

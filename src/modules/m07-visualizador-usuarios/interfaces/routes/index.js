@@ -11,10 +11,8 @@ router.delete('/party/:friendId', validateObjectIdParam('friendId'), controller.
 // RF023 · Perfil Espejo (solo lectura)
 router.get('/perfil-espejo/:friendId', validateObjectIdParam('friendId'), controller.getPerfilEspejo);
 
-// RF024 · Gestor de Códigos de Amistad
-router.get('/codigos', controller.listCodigos);
-router.post('/codigos', controller.createCodigo);
-router.patch('/codigos/:codeId/revocar', validateObjectIdParam('codeId'), controller.revokeCodigo);
-router.post('/codigos/canjear', controller.redeemCodigo);
+// RF024 · Amistad por código personal: cada persona tiene un código fijo.
+router.get('/mi-codigo', controller.getMiCodigo);
+router.post('/amigos', controller.addAmigo);
 
 module.exports = router;

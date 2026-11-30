@@ -19,28 +19,20 @@ class VisualizadorRepository {
     throw new Error('Método getMirrorProfileData no implementado');
   }
 
-  async listCodesByUser(userId) {
-    throw new Error('Método listCodesByUser no implementado');
+  async getFriendCode(userId) {
+    throw new Error('Método getFriendCode no implementado');
   }
 
-  async createFriendCode(data) {
-    throw new Error('Método createFriendCode no implementado');
+  async setFriendCode(userId, code) {
+    throw new Error('Método setFriendCode no implementado');
   }
 
-  async findCodeById(codeId) {
-    throw new Error('Método findCodeById no implementado');
+  async findUserByFriendCode(code) {
+    throw new Error('Método findUserByFriendCode no implementado');
   }
 
-  async revokeCode(codeId) {
-    throw new Error('Método revokeCode no implementado');
-  }
-
-  async findCodeByString(code) {
-    throw new Error('Método findCodeByString no implementado');
-  }
-
-  async redeemCodeAndCreateFriendship({ codeRecord, redeemerId, pairKey }) {
-    throw new Error('Método redeemCodeAndCreateFriendship no implementado');
+  async createFriendship({ requesterId, addresseeId, pairKey }) {
+    throw new Error('Método createFriendship no implementado');
   }
 }
 

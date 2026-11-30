@@ -196,6 +196,9 @@ model User {
   // Datos de "Crear cuenta" de la app; null hasta que los llena (M00 · RDF001)
   account         GameAccount?
   displayName     String
+  // Código personal de amistad (XXXX-XXXX). Sin @unique: en MongoDB un índice único choca con los
+  // usuarios que aún no lo tienen; la unicidad la cuida el M07 al asignarlo.
+  friendCode      String?
   role            Role       @default(PLAYER)
   status          UserStatus @default(ACTIVE)
   emailVerifiedAt DateTime?
@@ -216,7 +219,6 @@ model User {
   dailyClosures            DailyClosure[]
   moodLogs                 MoodLog[]
   journalEntries           JournalEntry[]
-  friendCodes              FriendCode[]
   friendshipsStarted       Friendship[]            @relation("FriendshipRequester")
   friendshipsReceived      Friendship[]            @relation("FriendshipAddressee")
   giftsSent                GiftTransfer[]          @relation("GiftSender")
@@ -243,6 +245,7 @@ model User {
   pushCampaignsReceived    PushCampaign[]          @relation("PushTarget")
 
   @@index([firebaseUid])
+  @@index([friendCode])
   @@map("users")
 }
 
@@ -603,22 +606,6 @@ model Friendship {
   @@index([requesterId, status])
   @@index([addresseeId, status])
   @@map("friendships")
-}
-
-model FriendCode {
-  id        String    @id @default(auto()) @map("_id") @db.ObjectId
-  userId    String    @db.ObjectId
-  code      String    @unique
-  maxUses   Int       @default(1)
-  uses      Int       @default(0)
-  expiresAt DateTime
-  revokedAt DateTime?
-  createdAt DateTime  @default(now())
-
-  user User @relation(fields: [userId], references: [id])
-
-  @@index([userId, revokedAt])
-  @@map("friend_codes")
 }
 
 // ───────────── M08 · Botín ─────────────

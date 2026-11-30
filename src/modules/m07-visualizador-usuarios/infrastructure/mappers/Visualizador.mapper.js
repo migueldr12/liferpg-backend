@@ -1,4 +1,3 @@
-const { FriendCodeEntity } = require('../../domain/entities/FriendCode.entity');
 
 const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
@@ -102,34 +101,6 @@ class VisualizadorMapper {
         profile.moodVisibleToViewers && latestMood
           ? { score: latestMood.score, label: latestMood.label || null }
           : null,
-    };
-  }
-
-  static codeToDomain(doc) {
-    return new FriendCodeEntity({
-      id: doc.id,
-      userId: doc.userId,
-      code: doc.code,
-      maxUses: doc.maxUses,
-      uses: doc.uses,
-      expiresAt: doc.expiresAt,
-      revokedAt: doc.revokedAt,
-      createdAt: doc.createdAt,
-    });
-  }
-
-  static codeToResponse(entity) {
-    const estado = entity.getStatus();
-    return {
-      id: entity.id,
-      codigo: entity.code,
-      estado,
-      usos: entity.uses,
-      usosMaximos: entity.maxUses,
-      vigencia: formatVigencia(entity, estado),
-      expiresAt: entity.expiresAt.toISOString(),
-      revokedAt: entity.revokedAt ? entity.revokedAt.toISOString() : null,
-      createdAt: entity.createdAt ? entity.createdAt.toISOString() : null,
     };
   }
 }

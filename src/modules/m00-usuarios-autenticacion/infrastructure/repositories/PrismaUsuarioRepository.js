@@ -1,5 +1,6 @@
 const { UsuarioRepository } = require('../../domain/repositories/UsuarioRepository');
 const { PET_TO_DB, COLOR_TO_DB, toUsuario, accountData } = require('../mappers/usuarioMapper');
+const { generateFriendCode } = require('../../../m07-visualizador-usuarios/domain/friendCode');
 
 // Usuarios en MongoDB: users (correo, uid de Firebase y cuenta del juego) y
 // player_profiles (mascota, la crea el M00 al elegir el animal y la usa el M01).
@@ -42,7 +43,7 @@ class PrismaUsuarioRepository extends UsuarioRepository {
   }
 
   async createFromFirebase({ uid, email, displayName }) {
-    return this.conPerfil(await this.db.user.create({ data: { email, displayName, firebaseUid: uid } }));
+    return this.conPerfil(await this.db.user.create({ data: { email, displayName, firebaseUid: uid, friendCode: generateFriendCode() } }));
   }
 
   // Guarda la cuenta y, si ya tiene mascota, le pasa el color y la foto al perfil
