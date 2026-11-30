@@ -1,6 +1,6 @@
 const { getPrisma } = require('../../../../shared/infrastructure/database/prisma');
 
-const include = { user: { select: { id: true, displayName: true, profile: { select: { alias: true } } } } };
+const include = { user: { select: { id: true, displayName: true, profile: { select: { alias: true, species: true, mascotColor: true } } } } };
 
 function createAlertRepository(getDb = getPrisma) {
   return {

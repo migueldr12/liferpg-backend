@@ -31,7 +31,7 @@ class PrismaSocialRepository extends SocialRepository {
       this.db.user.findMany({ where: { id: { in: userIds } }, select: { id: true, displayName: true } }),
       this.db.playerProfile.findMany({
         where: { userId: { in: userIds } },
-        select: { userId: true, alias: true, mascotColor: true, level: true },
+        select: { userId: true, alias: true, mascotColor: true, species: true, level: true },
       }),
     ]);
     const perfil = new Map(profiles.map((p) => [p.userId, p]));
@@ -44,6 +44,7 @@ class PrismaSocialRepository extends SocialRepository {
         fullName: u.displayName || name,
         avatar: name.charAt(0).toUpperCase(), // inicial sobre el color de su mascota
         color: p?.mascotColor || COLOR_POR_DEFECTO,
+        species: p?.species || null, // animal elegido (CAT, DOG, DRAGON, HAMSTER, LION): la PWA dibuja su mascota
         level: p?.level ?? 1,
       };
     });

@@ -9,7 +9,7 @@ const noImplementado = () => {
 // Amigos y datos públicos de cada jugador
 class SocialRepository {
   async findFriendIds(userId) { noImplementado(); } // amistades aceptadas
-  async findPeople(userIds) { noImplementado(); } // → [{ id, name, fullName, avatar, color, level }]
+  async findPeople(userIds) { noImplementado(); } // → [{ id, name, fullName, avatar, color, species, level }]
 }
 
 // Retos, participantes y aportaciones
