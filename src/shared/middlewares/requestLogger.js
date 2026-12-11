@@ -37,12 +37,6 @@ function rutaLegible(path) {
     .join('/') || '/';
 }
 
-// "oziel.pavon@outlook.com" → "oz***@outlook.com"
-function enmascarar(email) {
-  const [u, d] = String(email || '').split('@');
-  return d ? `${u.slice(0, 2)}***@${d}` : null;
-}
-
 function guardarEnBitacora(doc) {
   if (process.env.NODE_ENV === 'test') return;
   try {
@@ -71,7 +65,8 @@ function requestLogger(req, res, next) {
       const modulo = moduloDe(ruta);
       const accion = ACCIONES[`${req.method} ${ruta}`] || `${req.method} ${ruta}`;
       const userId = req.user?.id || null;
-      const email = enmascarar(req.user?.email);
+      // Bitácora de auditoría: el actor se identifica completo (correo + id). Nunca se registran tokens ni contraseñas.
+      const email = req.user?.email || null;
       const quien = userId ? `${email || 'usuario'} (id …${String(userId).slice(-6)})` : 'anónimo';
       const resultado = res.statusCode < 400 ? 'OK' : res.statusCode < 500 ? 'RECHAZADA' : 'ERROR';
 
