@@ -7,6 +7,8 @@ const v = require('../validators/cuentaValidators');
 function makeCuentaRouter(c, auth) {
   const router = express.Router();
   router.get('/me/sesion', auth, c.sesion); // rol y avance del alta; no exige cuenta del juego
+  // Cierre de sesión: el logout es local en Firebase; la app avisa aquí para que quede en la bitácora
+  router.post('/me/sesion/cierre', auth, (req, res) => res.status(204).end());
   router.get('/me/cuenta', auth, c.ver); // 404 si aún no llena "Crear cuenta"
   router.post('/me/cuenta', auth, v.validarNuevaCuenta, c.crear); // RDF001
   router.put('/me/cuenta', auth, v.validarCambiosCuenta, c.editar); // RDF024, RDF026

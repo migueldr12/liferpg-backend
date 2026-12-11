@@ -791,6 +791,12 @@ model ChallengeContribution {
 model RequestLog {
   id         String      @id @default(auto()) @map("_id") @db.ObjectId
   userId     String?     @db.ObjectId
+  // Bitácora: quién (correo enmascarado), módulo, acción, resultado y traza de cada petición
+  userEmail  String?
+  module     String?
+  action     String?
+  result     String?
+  traceId    String?
   method     String
   path       String
   statusCode Int
